@@ -3,18 +3,189 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: light;
-  background: #f7fafc;
-  color: #101418;
+  color-scheme: dark;
+  background: #070a12;
+  color: #f6f8fb;
 }
 
 body {
   margin: 0;
-  background: #f7fafc;
-  color: #101418;
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+    linear-gradient(180deg, #070a12 0%, #0b1020 56%, #070a12 100%);
+  background-size: 32px 32px, 32px 32px, auto;
+  color: #f6f8fb;
+  font-feature-settings: "tnum";
 }
 
 button,
-input {
+input,
+textarea,
+select {
   font: inherit;
+}
+
+::selection {
+  background: rgba(35, 196, 131, 0.35);
+  color: #ffffff;
+}
+
+@layer base {
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input,
+  textarea,
+  select {
+    color: #f6f8fb;
+    background-color: rgba(2, 6, 23, 0.48);
+  }
+
+  option {
+    background: #101827;
+    color: #f6f8fb;
+  }
+}
+
+@layer utilities {
+  .max-w-4xl,
+  .max-w-6xl {
+    max-width: 1280px !important;
+  }
+
+  .bg-white {
+    background-color: rgba(15, 23, 42, 0.84) !important;
+  }
+
+  .bg-white\/70 {
+    background-color: rgba(15, 23, 42, 0.68) !important;
+  }
+
+  .bg-slate-50 {
+    background-color: rgba(2, 6, 23, 0.48) !important;
+  }
+
+  .bg-slate-100 {
+    background-color: rgba(30, 41, 59, 0.9) !important;
+  }
+
+  .bg-blue-50 {
+    background-color: rgba(0, 82, 255, 0.16) !important;
+  }
+
+  .bg-green-100,
+  .bg-emerald-50 {
+    background-color: rgba(35, 196, 131, 0.13) !important;
+  }
+
+  .bg-amber-50,
+  .bg-amber-100 {
+    background-color: rgba(245, 158, 11, 0.13) !important;
+  }
+
+  .border-line {
+    border-color: rgba(148, 163, 184, 0.2) !important;
+  }
+
+  .border-emerald-200,
+  .border-emerald-300 {
+    border-color: rgba(35, 196, 131, 0.34) !important;
+  }
+
+  .border-amber-200 {
+    border-color: rgba(245, 158, 11, 0.3) !important;
+  }
+
+  .text-ink {
+    color: #f6f8fb !important;
+  }
+
+  .text-slate-700,
+  .text-slate-600 {
+    color: #a8b3c7 !important;
+  }
+
+  .text-slate-500 {
+    color: #7f8ba3 !important;
+  }
+
+  .text-baseBlue {
+    color: #6ea8ff !important;
+  }
+
+  .text-mint,
+  .text-green-700,
+  .text-emerald-800,
+  .text-emerald-900 {
+    color: #46e6a4 !important;
+  }
+
+  .text-red-600,
+  .text-red-700 {
+    color: #ff7b8a !important;
+  }
+
+  .text-amber-700,
+  .text-amber-800 {
+    color: #f7c66f !important;
+  }
+
+  .shadow-sm,
+  .shadow-md {
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.03) !important;
+  }
+
+  .rounded-lg {
+    border-radius: 8px !important;
+  }
+
+  .rounded-md {
+    border-radius: 8px !important;
+  }
+
+  .p-8 {
+    padding: 1.25rem !important;
+  }
+
+  .p-6 {
+    padding: 1.25rem !important;
+  }
+
+  .py-12 {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  .mt-10 {
+    margin-top: 1.5rem !important;
+  }
+
+  .mt-8 {
+    margin-top: 1.25rem !important;
+  }
+
+  .space-y-8 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1.25rem !important;
+  }
+
+  input,
+  textarea,
+  select {
+    min-height: 42px;
+  }
+
+  table tbody tr {
+    background: rgba(15, 23, 42, 0.22);
+  }
+
+  table tbody tr:hover {
+    background: rgba(0, 82, 255, 0.08);
+  }
 }

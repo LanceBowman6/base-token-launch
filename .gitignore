@@ -19,3 +19,17 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+.next-dev.log
+.next-dev.err.log
+
+# Local deployment/debug artifacts
+.deploy-patch/
+*.zip
+*-server.sh
+check-*.sh
+deploy-*.sh
+fix-*.sh
+run-server-*.ps1
+check-server-*.ps1
+tmp-data-*.cjs
+base-token-platform-data-export.json

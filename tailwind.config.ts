@@ -5,10 +5,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#101418",
-        line: "#d9e2e8",
+        ink: "#f6f8fb",
+        line: "rgba(148, 163, 184, 0.2)",
         baseBlue: "#0052ff",
-        mint: "#23c483"
+        mint: "#23c483",
+        night: "#070a12",
+        panel: "#0f172a",
+        panelSoft: "#111c2f"
       }
     }
   },

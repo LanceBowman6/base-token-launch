@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "es2020",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": false,
     "skipLibCheck": true,
     "strict": true,
@@ -11,7 +15,9 @@
     "moduleResolution": "bundler",
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./*"]
+      "@/*": [
+        "./*"
+      ]
     },
     "resolveJsonModule": true,
     "isolatedModules": true,
@@ -22,21 +28,30 @@
         "name": "next"
       }
     ],
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
   "include": [
-    "next-env.d.ts",
-    "next.config.ts",
-    "tailwind.config.ts",
     "app/**/*.ts",
     "app/**/*.tsx",
     "components/**/*.ts",
     "components/**/*.tsx",
     "lib/**/*.ts",
     "lib/**/*.tsx",
+    "next-env.d.ts",
+    "next.config.ts",
+    "tailwind.config.ts",
     ".next/types/**/*.ts"
   ],
-  "exclude": ["node_modules", "test", "scripts", "typechain-types", "artifacts", "cache"],
+  "exclude": [
+    "node_modules",
+    "test",
+    "scripts",
+    "typechain-types",
+    "artifacts",
+    "cache"
+  ],
   "ts-node": {
     "compilerOptions": {
       "module": "commonjs",

@@ -16,6 +16,11 @@ const config: HardhatUserConfig = {
     }
   },
   networks: {
+    base: {
+      url: process.env.BASE_MAINNET_RPC_URL || "",
+      chainId: 8453,
+      accounts
+    },
     baseSepolia: {
       url: process.env.BASE_SEPOLIA_RPC_URL || "",
       chainId: 84532,

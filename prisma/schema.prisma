@@ -1,0 +1,232 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TokenSource {
+  PLATFORM_CREATED
+  IMPORTED
+}
+
+enum TradeSide {
+  BUY
+  SELL
+}
+
+enum TradeStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+enum TokenLaunchConfigStatus {
+  DRAFT
+  READY
+  CREATING
+  EXECUTED
+  FAILED
+  CANCELLED
+}
+
+model Token {
+  id              String   @id @default(uuid())
+  address         String   @unique
+  name            String
+  symbol          String
+  totalSupply     String
+  decimals        Int
+  creatorAddress  String?
+  factoryAddress  String?
+  transactionHash String?  @unique
+  blockNumber     String?
+  chainId         Int
+  source          TokenSource
+  logoUrl         String?
+  description     String?
+  websiteUrl      String?
+  twitterUrl      String?
+  telegramUrl     String?
+  discordUrl      String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  launchConfig    TokenLaunchConfig?
+
+  @@index([chainId, createdAt])
+  @@index([creatorAddress])
+}
+
+model Trade {
+  id                String      @id @default(uuid())
+  transactionHash   String      @unique
+  walletAddress     String
+  chainId           Int
+  tokenAddress      String
+  tokenSymbol       String
+  side              TradeSide
+  amountIn          String
+  amountOut         String?
+  inputTokenAddress String
+  outputTokenAddress String
+  inputTokenSymbol  String
+  outputTokenSymbol String
+  route             Json?
+  status            TradeStatus
+  blockNumber       String?
+  timestamp         DateTime?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+
+  @@index([walletAddress, createdAt])
+  @@index([tokenAddress, createdAt])
+  @@index([chainId, createdAt])
+}
+
+model TokenLaunchConfig {
+  id               String                  @id @default(uuid())
+  creatorAddress   String
+  chainId          Int
+  name             String
+  symbol           String
+  totalSupply      String
+  decimals         Int
+  logoUrl          String?
+  description      String?
+  websiteUrl       String?
+  twitterUrl       String?
+  telegramUrl      String?
+  discordUrl       String?
+  rewardsEnabled   Boolean                 @default(false)
+  liquidityEnabled Boolean                 @default(false)
+  airdropEnabled   Boolean                 @default(false)
+  status           TokenLaunchConfigStatus @default(DRAFT)
+  rewardsConfig    Json?
+  liquidityConfig  Json?
+  airdropConfig    Json?
+  tokenId          String?                 @unique
+  tokenAddress     String?
+  transactionHash  String?                 @unique
+  executedAt       DateTime?
+  createdAt        DateTime                @default(now())
+  updatedAt        DateTime                @updatedAt
+  token            Token?                  @relation(fields: [tokenId], references: [id])
+
+  @@index([creatorAddress, createdAt])
+  @@index([chainId, createdAt])
+  @@index([status, createdAt])
+  @@index([tokenAddress])
+}
+
+model MarketToken {
+  id             String    @id @default(uuid())
+  chainId        Int
+  address        String
+  name           String
+  symbol         String
+  decimals       Int?
+  logoUrl        String?
+  priceUsd       Decimal?  @db.Decimal(38, 18)
+  priceChange24h Decimal?  @db.Decimal(38, 18)
+  volume24hUsd   Decimal?  @db.Decimal(38, 18)
+  liquidityUsd   Decimal?  @db.Decimal(38, 18)
+  marketCapUsd   Decimal?  @db.Decimal(38, 18)
+  fdvUsd         Decimal?  @db.Decimal(38, 18)
+  source         String
+  lastSyncedAt   DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@unique([chainId, address])
+  @@index([chainId, symbol])
+  @@index([chainId, lastSyncedAt])
+}
+
+model Pool {
+  id             String       @id @default(uuid())
+  chainId        Int
+  address        String
+  dex            String
+  version        String?
+  token0Address  String
+  token1Address  String
+  token0Symbol   String?
+  token1Symbol   String?
+  feeTier        Int?
+  priceUsd       Decimal?     @db.Decimal(38, 18)
+  liquidityUsd   Decimal?     @db.Decimal(38, 18)
+  volume24hUsd   Decimal?     @db.Decimal(38, 18)
+  source         String
+  lastSyncedAt   DateTime?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@unique([chainId, address])
+  @@index([chainId, dex])
+  @@index([chainId, token0Address])
+  @@index([chainId, token1Address])
+  @@index([chainId, lastSyncedAt])
+}
+
+model LiquidityPosition {
+  id                String   @id @default(uuid())
+  launchConfigId    String
+  poolAddress       String
+  positionTokenId   String
+  positionOwner     String
+  chainId           Int
+  token0Address     String
+  token1Address     String
+  feeTier           Int
+  tickLower         Int
+  tickUpper         Int
+  liquidity         String
+  amount0           String
+  amount1           String
+  transactionHash   String   @unique
+  blockNumber       String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@unique([chainId, positionTokenId])
+  @@index([launchConfigId, createdAt])
+  @@index([poolAddress])
+  @@index([positionOwner, createdAt])
+}
+
+model MarketSnapshot {
+  id           String   @id @default(uuid())
+  chainId      Int
+  tokenAddress String
+  priceUsd     Decimal? @db.Decimal(38, 18)
+  volume24hUsd Decimal? @db.Decimal(38, 18)
+  liquidityUsd Decimal? @db.Decimal(38, 18)
+  source       String
+  capturedAt   DateTime @default(now())
+
+  @@index([chainId, tokenAddress, capturedAt])
+}
+
+model MarketCandle {
+  id           String   @id @default(uuid())
+  chainId      Int
+  tokenAddress String
+  poolAddress  String
+  timeframe    String
+  timestamp    Int
+  open         Decimal  @db.Decimal(38, 18)
+  high         Decimal  @db.Decimal(38, 18)
+  low          Decimal  @db.Decimal(38, 18)
+  close        Decimal  @db.Decimal(38, 18)
+  volume       Decimal? @db.Decimal(38, 18)
+  source       String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([tokenAddress, poolAddress, chainId, timeframe, timestamp])
+  @@index([chainId, tokenAddress, timeframe, timestamp])
+  @@index([chainId, poolAddress, timeframe, timestamp])
+}
